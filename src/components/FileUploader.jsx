@@ -24,6 +24,11 @@ const FileUploader = () => {
     });
   };
 
+  const handleAllUploadDelete = () => {
+    setFilesList([]);
+    setFileNamesSet(new Set());
+  };
+
   const handleDragEnter = (e) => {
     e.preventDefault();
     setIsDragging(true);
@@ -64,6 +69,15 @@ const FileUploader = () => {
           </label>
         </div>
       </div>
+      <div>
+        {filesList?.length === 0 ? (
+          <p>Upload files here</p>
+        ) : (
+          <button onClick={() => handleAllUploadDelete()}>
+            Delete all uploads
+          </button>
+        )}
+      </div>
       {/* Preview zone */}
       <div className="preview-container">
         {filesList?.map((file, index) => {
@@ -78,7 +92,6 @@ const FileUploader = () => {
           );
         })}
       </div>
-      <div>{filesList?.length === 0 ? <>Upload some files dude</> : <></>}</div>
     </div>
   );
 };
