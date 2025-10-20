@@ -1,38 +1,129 @@
-.App {
+/* Base styles */
+.file-uploader {
+  max-width: 600px;
+  margin: 2rem auto;
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  font-family: "Segoe UI", sans-serif;
+}
+
+/* Drag and Drop Zone */
+.dropzone {
+  border: 2px dashed #ccc;
+  padding: 2rem;
   text-align: center;
+  border-radius: 8px;
+  transition: all 0.3s;
+  margin-bottom: 1.5rem;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+.dropzone.dragging {
+  border-color: #4caf50;
+  background-color: rgba(76, 175, 80, 0.05);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+.dropzone p {
+  margin-bottom: 1rem;
+  color: #555;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
+.hidden-input {
+  display: none;
+}
+
+.browse-btn {
+  background: #4caf50;
   color: white;
+  padding: 0.5rem 1.5rem;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.3s;
 }
 
-.App-link {
-  color: #61dafb;
+.browse-btn:hover {
+  background: #45a049;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+/* File Previews */
+.preview-container {
+  margin-top: 1rem;
+}
+
+.file-preview {
+  display: flex;
+  align-items: center;
+  padding: 0.75rem;
+  border: 1px solid #eee;
+  border-radius: 6px;
+  margin-bottom: 0.75rem;
+  background: #f9f9f9;
+}
+
+.thumbnail {
+  width: 50px;
+  height: 50px;
+  object-fit: cover;
+  border-radius: 4px;
+  margin-right: 1rem;
+}
+
+.file-icon {
+  width: 50px;
+  height: 50px;
+  background: #e0e0e0;
+  display: grid;
+  place-items: center;
+  border-radius: 4px;
+  margin-right: 1rem;
+  font-weight: bold;
+  color: #555;
+}
+
+.file-info {
+  flex-grow: 1;
+}
+
+.file-name {
+  display: block;
+  font-weight: 500;
+  margin-bottom: 0.25rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 300px;
+}
+
+.file-size {
+  font-size: 0.8rem;
+  color: #777;
+}
+
+.remove-btn {
+  background: #ff4444;
+  color: white;
+  border: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+/* Upload Button */
+.upload-btn {
+  background: #2196f3;
+  color: white;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 1rem;
+  margin-top: 1rem;
+  width: 100%;
+  transition: background 0.3s;
+}
+
+.upload-btn:hover {
+  background: #0b7dda;
 }
